@@ -60,6 +60,7 @@ return array(
     'OtakuMigration\\Lib\\Moving\\SupportImport' => $baseDir . '/lib/Moving/SupportImport.php',
     'OtakuMigration\\Lib\\Moving\\SureCartBilling' => $baseDir . '/lib/Moving/SureCartBilling.php',
     'OtakuMigration\\Lib\\Moving\\SureCartImport' => $baseDir . '/lib/Moving/SureCartImport.php',
+    'OtakuMigration\\Lib\\Moving\\SureCartInvoices' => $baseDir . '/lib/Moving/SureCartInvoices.php',
     'OtakuMigration\\Lib\\Moving\\TutorCourses' => $baseDir . '/lib/Moving/TutorCourses.php',
     'OtakuMigration\\Lib\\Shop\\CustomerMerge' => $baseDir . '/lib/Shop/CustomerMerge.php',
     'OtakuMigration\\Lib\\Shop\\EddPages' => $baseDir . '/lib/Shop/EddPages.php',

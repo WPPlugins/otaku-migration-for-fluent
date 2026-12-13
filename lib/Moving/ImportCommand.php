@@ -54,7 +54,8 @@ class ImportCommand
      * reports as orders.
      *
      * It checks first, holds back email while it runs, then shows what the source holds next to what came across.
-     * The source plugin and its data are never changed. Run it as an administrator (--user=<admin login>).
+     * The source plugin and its data are never changed, except that surecart sets each subscription it moves to end
+     * with its current period in SureCart (see --no-stop-renewals). Run it as an administrator (--user=<admin login>).
      *
      * ## OPTIONS
      *
@@ -75,6 +76,11 @@ class ImportCommand
      *
      * [--mode=<mode>]
      * : surecart, studiocart and form-subscriptions only: live (the default) or test, which orders to bring across.
+     *
+     * [--[no-]stop-renewals]
+     * : surecart only: set each subscription that moves to end with its current period in SureCart (no refund), so
+     * only FluentCart charges the next renewal; undo sets them to renew again. On by default; --no-stop-renewals
+     * leaves SureCart as it is, for you to cancel them there yourself.
      *
      * [--map=<pairs>]
      * : memberpress only: which FluentCommunity space or course each membership opens, as
@@ -114,6 +120,7 @@ class ImportCommand
      *     wp otaku-migration skool switch --user=admin --file=members.csv --dry-run
      *     wp otaku-migration skool switch --user=admin --file=members.csv --space=12
      *     wp otaku-migration surecart switch --user=admin --mode=test --dry-run
+     *     wp otaku-migration surecart switch --user=admin --no-stop-renewals
      *     wp otaku-migration studiocart switch --user=admin --dry-run
      *     wp otaku-migration form-subscriptions switch --user=admin --mode=test
      *     wp otaku-migration memberpress switch --user=admin --map=12:5,14:9
@@ -148,11 +155,12 @@ class ImportCommand
         $csv = self::csv((string) WP_CLI\Utils\get_flag_value($assoc_args, 'file', ''));
         $space = (int) WP_CLI\Utils\get_flag_value($assoc_args, 'space', 0);
         $mode = (string) WP_CLI\Utils\get_flag_value($assoc_args, 'mode', 'live');
+        $stop_renewals = (bool) WP_CLI\Utils\get_flag_value($assoc_args, 'stop-renewals', true);
         $modes = (array) ($this->import->inputs()['mode']['enum'] ?? []);
         if ($modes && !in_array($mode, $modes, true)) {
             WP_CLI::error(sprintf('--mode must be one of: %s.', implode(', ', $modes)));
         }
-        $this->import->configure(array_intersect_key(['token' => $token, 'map' => $map, 'billing' => $billing, 'sales' => $sales, 'csv' => $csv, 'space' => $space, 'mode' => $mode], $this->import->inputs()));
+        $this->import->configure(array_intersect_key(['token' => $token, 'map' => $map, 'billing' => $billing, 'sales' => $sales, 'csv' => $csv, 'space' => $space, 'mode' => $mode, 'stop_renewals' => $stop_renewals], $this->import->inputs()));
         $report = $undo ? $this->import->undo($dry_run) : $this->import->run($dry_run, $from);
         if (is_wp_error($report)) {
             $data = $report->get_error_data();

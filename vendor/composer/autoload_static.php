@@ -80,6 +80,7 @@ class ComposerStaticInitb35906a00085c2d96705afe43ab6b3ac
         'OtakuMigration\\Lib\\Moving\\SupportImport' => __DIR__ . '/../..' . '/lib/Moving/SupportImport.php',
         'OtakuMigration\\Lib\\Moving\\SureCartBilling' => __DIR__ . '/../..' . '/lib/Moving/SureCartBilling.php',
         'OtakuMigration\\Lib\\Moving\\SureCartImport' => __DIR__ . '/../..' . '/lib/Moving/SureCartImport.php',
+        'OtakuMigration\\Lib\\Moving\\SureCartInvoices' => __DIR__ . '/../..' . '/lib/Moving/SureCartInvoices.php',
         'OtakuMigration\\Lib\\Moving\\TutorCourses' => __DIR__ . '/../..' . '/lib/Moving/TutorCourses.php',
         'OtakuMigration\\Lib\\Shop\\CustomerMerge' => __DIR__ . '/../..' . '/lib/Shop/CustomerMerge.php',
         'OtakuMigration\\Lib\\Shop\\EddPages' => __DIR__ . '/../..' . '/lib/Shop/EddPages.php',
